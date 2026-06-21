@@ -3,24 +3,46 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --tdc-dark: #0f1419;
+  --tdc-darker: #0a0e12;
+  --tdc-accent: #e87722;
+  --tdc-accent-hover: #d06818;
+  --tdc-blue: #1e4d8c;
+  --tdc-muted: #64748b;
+  --tdc-border: #1e293b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-tdc-dark: var(--tdc-dark);
+  --color-tdc-darker: var(--tdc-darker);
+  --color-tdc-accent: var(--tdc-accent);
+  --color-tdc-accent-hover: var(--tdc-accent-hover);
+  --color-tdc-blue: var(--tdc-blue);
+  --color-tdc-muted: var(--tdc-muted);
+  --color-tdc-border: var(--tdc-border);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.hero-pattern {
+  background-color: var(--tdc-darker);
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(232, 119, 34, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(30, 77, 140, 0.1) 0%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+.gear-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.04' stroke-width='1.5'%3E%3Ccircle cx='60' cy='60' r='18'/%3E%3Ccircle cx='60' cy='60' r='8'/%3E%3Cpath d='M60 30v8M60 82v8M30 60h8M82 60h8M39.4 39.4l5.7 5.7M74.9 74.9l5.7 5.7M39.4 80.6l5.7-5.7M74.9 45.1l5.7-5.7'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 120px;
 }
